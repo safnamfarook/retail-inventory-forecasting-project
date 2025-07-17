@@ -25,8 +25,8 @@ with st.form("prediction_form"):
     category = st.selectbox("Product Category:", ["Groceries", "Toys", "Electronics", "Furniture", "Clothing"])
     region = st.selectbox("Region:", le_region.classes_.tolist())
     inventory_level = st.number_input("Inventory Level:", min_value=0.0)
-    units_sold = st.number_input("Actual Units Sold:", min_value=0.0)
-    units_ordered = st.number_input("Planned Units Ordered:", min_value=0.0)
+    units_sold = st.number_input("Units Sold:", min_value=0.0)
+    units_ordered = st.number_input("Units Ordered:", min_value=0.0)
     price = st.number_input("Price:", min_value=0.0)
     discount = st.number_input("Discount:", min_value=0.0)
     weather = st.selectbox("Weather Condition:", le_weather.classes_.tolist())
@@ -52,7 +52,7 @@ if submit:
         
         features_scaled = scaler.transform(features)
 
-        prediction = model.predict(features_scaled)[0]
+        prediction = model.predict(features)[0]
         st.success(f"Predicted Demand Forecast: **{prediction:.2f}**")
         
     except Exception as e:
